@@ -1,3 +1,4 @@
+using Bastion.Core;
 using UnityEngine;
 
 namespace Bastion.Player
@@ -16,6 +17,8 @@ namespace Bastion.Player
         static readonly int IsDashing = Animator.StringToHash("IsDashing");
         static readonly int InAction = Animator.StringToHash("InAction");
         static readonly int JumpState = Animator.StringToHash("Jump");
+        static readonly int HurtState = Animator.StringToHash("Hurt");
+        static readonly int DeathState = Animator.StringToHash("Death");
 
         PlayerController player;
 
@@ -25,12 +28,14 @@ namespace Bastion.Player
         {
             player.AirJumped += OnAirJumped;
             player.AttackStarted += OnAttackStarted;
+            player.StateMachine.StateChanged += OnStateChanged;
         }
 
         void OnDisable()
         {
             player.AirJumped -= OnAirJumped;
             player.AttackStarted -= OnAttackStarted;
+            player.StateMachine.StateChanged -= OnStateChanged;
         }
         // 공중 점프는 같은 Jump 상태라 전이가 일어나지 않으므로 처음부터 다시 재생한다.
         void OnAirJumped() => animator.Play(JumpState, 0, 0f);
@@ -38,6 +43,13 @@ namespace Bastion.Player
         void OnAttackStarted(int comboIndex) =>
             animator.Play(player.CombatData.Combo[comboIndex].AnimationState, 0, 0f);
 
+        void OnStateChanged(IState previous, IState next)
+        {
+            if (next == player.HurtState)
+                animator.Play(HurtState, 0, 0f);
+            else if (next == player.DeadState)
+                animator.Play(DeathState, 0, 0f);
+        }
         void LateUpdate()
         {
             var state = player.StateMachine.CurrentState;
@@ -45,7 +57,7 @@ namespace Bastion.Player
             animator.SetFloat(VelocityY, player.Velocity.y);
             animator.SetBool(IsGrounded, player.IsGrounded);
             animator.SetBool(IsDashing, state == player.DashState);
-            animator.SetBool(InAction, state == player.AttackState);
+            animator.SetBool(InAction, state == player.AttackState || state == player.HurtState || state == player.DeadState);
         }
     }
 }

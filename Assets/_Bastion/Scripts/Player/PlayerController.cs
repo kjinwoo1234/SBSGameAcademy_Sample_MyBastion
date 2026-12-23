@@ -10,6 +10,7 @@ namespace Bastion.Player
     /// 실제 행동 결정은 상태(PlayerGroundedState 등)에 맡긴다.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D), typeof(PlayerInputReader))]
+    [RequireComponent(typeof(Health))]
     public sealed class PlayerController : MonoBehaviour
     {
         [SerializeField] PlayerMovementData data;
@@ -22,17 +23,21 @@ namespace Bastion.Player
         public PlayerMovementData Data => data;
         public PlayerCombatData CombatData => combatData;
         public PlayerInputReader Input { get; private set; }
+        public Health Health { get; private set; }
         public StateMachine StateMachine { get; } = new StateMachine();
 
         public PlayerGroundedState GroundedState { get; private set; }
         public PlayerAirborneState AirborneState { get; private set; }
         public PlayerDashState DashState { get; private set; }
         public PlayerAttackState AttackState { get; private set; }
+        public PlayerHurtState HurtState { get; private set; }
+        public PlayerDeadState DeadState { get; private set; }
 
         public bool IsGrounded { get; private set; }
         public float LastGroundedTime { get; private set; } = float.NegativeInfinity;
         public int FacingDirection { get; private set; } = 1;
         public Vector2 Velocity => body.linearVelocity;
+        public bool IsInvincible => Health.IsInvincible;
         public bool CanAirDash { get; set; } = true;
         public int AirJumpsRemaining { get; private set; }
         public float LastDashEndTime { get; set; } = float.NegativeInfinity;
@@ -51,6 +56,7 @@ namespace Bastion.Player
             body = GetComponent<Rigidbody2D>();
             bodyCollider = GetComponent<Collider2D>();
             Input = GetComponent<PlayerInputReader>();
+            Health = GetComponent<Health>();
 
             // 중력은 PlayerMovementData 기준으로 직접 적용한다.
             body.gravityScale = 0f;
@@ -59,9 +65,31 @@ namespace Bastion.Player
             AirborneState = new PlayerAirborneState(this);
             DashState = new PlayerDashState(this);
             AttackState = new PlayerAttackState(this);
+            HurtState = new PlayerHurtState(this);
+            DeadState = new PlayerDeadState(this);
+        }
+
+        void OnEnable()
+        {
+            Health.Damaged += OnDamaged;
+            Health.Died += OnDied;
+        }
+
+        void OnDisable()
+        {
+            Health.Damaged -= OnDamaged;
+            Health.Died -= OnDied;
         }
 
         void Start() => StateMachine.Initialize(AirborneState);
+
+        void OnDamaged(DamageInfo info)
+        {
+            if (!Health.IsDead)
+                HurtState.Begin(info);
+        }
+
+        void OnDied() => StateMachine.ChangeState(DeadState);
 
         void Update() => StateMachine.Tick();
 

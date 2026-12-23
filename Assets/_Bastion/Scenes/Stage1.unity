@@ -56734,7 +56734,7 @@ GameObject:
   - component: {fileID: 996118551}
   - component: {fileID: 996118550}
   - component: {fileID: 996118549}
-  - component: {fileID: 996118548}
+  - component: {fileID: 996118552}
   m_Layer: 8
   m_Name: Dummy
   m_TagString: Untagged
@@ -56742,18 +56742,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &996118548
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 996118547}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2165130cbad1ff340aa46d38a8b601de, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Bastion.Combat.TrainingDummy
 --- !u!61 &996118549
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -56875,6 +56863,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &996118552
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 996118547}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9d2b38f8909da94297cdc6eb2b2261c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bastion.Combat.Health
+  maxHealth: 30
+  invincibleAfterHit: 0
 --- !u!1 &1031190406
 GameObject:
   m_ObjectHideFlags: 0
@@ -57082,6 +57084,7 @@ GameObject:
   - component: {fileID: 1364461300}
   - component: {fileID: 1364461305}
   - component: {fileID: 1364461306}
+  - component: {fileID: 1364461307}
   m_Layer: 7
   m_Name: Player
   m_TagString: Untagged
@@ -57234,6 +57237,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bastion.Player.PlayerAnimator
   animator: {fileID: 1364461305}
+--- !u!114 &1364461307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1364461299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9d2b38f8909da94297cdc6eb2b2261c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bastion.Combat.Health
+  maxHealth: 100
+  invincibleAfterHit: 0
 --- !u!1 &1685688269
 GameObject:
   m_ObjectHideFlags: 0

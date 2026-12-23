@@ -18,6 +18,7 @@ namespace Bastion.Player
                 Player.CanAirDash = false;
 
             endTime = Time.time + Player.Data.DashDuration;
+            Player.Health.InvincibleUntil = Mathf.Max(Player.Health.InvincibleUntil, Time.time + Player.Data.DashInvincibleTime);
             Player.SetVelocity(new Vector2(Player.FacingDirection * Player.Data.DashSpeed, Player.Velocity.y));
         }
 
