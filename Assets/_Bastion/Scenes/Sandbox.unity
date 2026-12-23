@@ -373,7 +373,7 @@ GameObject:
   - component: {fileID: 771474893}
   - component: {fileID: 771474896}
   - component: {fileID: 771474895}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -409,6 +409,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bastion.Player.PlayerController
   moveSpeed: 7
+  jumpVelocity: 12
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  groundCheckDistance: 0.1
 --- !u!114 &771474894
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -498,7 +503,7 @@ GameObject:
   - component: {fileID: 871271418}
   - component: {fileID: 871271417}
   - component: {fileID: 871271419}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -636,7 +641,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1539391606}
   - component: {fileID: 1539391607}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -729,7 +734,7 @@ GameObject:
   - component: {fileID: 2057619773}
   - component: {fileID: 2057619772}
   - component: {fileID: 2057619771}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}

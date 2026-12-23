@@ -13,6 +13,8 @@ namespace Bastion.Player
 
         public float MoveX { get; private set; }
         public bool JumpHeld { get; private set; }
+        /// <summary>점프를 눌렀고 아직 처리하지 않았으면 true.</summary>
+        public bool JumpPressed { get; private set; }
 
         void OnEnable()
         {
@@ -32,9 +34,9 @@ namespace Bastion.Player
             JumpHeld = jumpAction.action.IsPressed();
         }
 
-        void OnJumpPerformed(InputAction.CallbackContext context)
-        {
-            Debug.Log("점프 키를 눌렀다");
-        }
+        void OnJumpPerformed(InputAction.CallbackContext context) => JumpPressed = true;
+
+        /// <summary>점프 입력을 처리했다고 표시한다.</summary>
+        public void ConsumeJump() => JumpPressed = false;
     }
 }
