@@ -5,16 +5,18 @@ namespace Bastion.Player
 {
     /// <summary>
     /// Input System 액션을 읽어 다른 스크립트가 쓰기 쉬운 값으로 바꿔 둔다.
+    /// 버튼은 "눌린 시각"을 기록해 두고, 쓰는 쪽에서 보관 시간 안에 눌렸는지 판단한다.
     /// </summary>
     public sealed class PlayerInputReader : MonoBehaviour
     {
         [SerializeField] InputActionReference moveAction;
         [SerializeField] InputActionReference jumpAction;
 
+        const float NotPressed = float.NegativeInfinity;
+
         public float MoveX { get; private set; }
         public bool JumpHeld { get; private set; }
-        /// <summary>점프를 눌렀고 아직 처리하지 않았으면 true.</summary>
-        public bool JumpPressed { get; private set; }
+        public float LastJumpPressedTime { get; private set; } = NotPressed;
 
         void OnEnable()
         {
@@ -34,9 +36,8 @@ namespace Bastion.Player
             JumpHeld = jumpAction.action.IsPressed();
         }
 
-        void OnJumpPerformed(InputAction.CallbackContext context) => JumpPressed = true;
+        void OnJumpPerformed(InputAction.CallbackContext context) => LastJumpPressedTime = Time.time;
 
-        /// <summary>점프 입력을 처리했다고 표시한다.</summary>
-        public void ConsumeJump() => JumpPressed = false;
+        public void ConsumeJump() => LastJumpPressedTime = NotPressed;
     }
 }

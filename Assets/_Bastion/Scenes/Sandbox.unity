@@ -408,8 +408,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 369f48952f6b3e0409a3714ef25dfb64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bastion.Player.PlayerController
-  moveSpeed: 7
-  jumpVelocity: 12
+  maxRunSpeed: 7
+  groundAcceleration: 70
+  groundDeceleration: 90
+  airAcceleration: 45
+  airDeceleration: 35
+  jumpHeight: 3.2
+  timeToJumpApex: 0.38
+  jumpCutGravityMultiplier: 2.5
+  fallGravityMultiplier: 1.7
+  maxFallSpeed: 20
+  coyoteTime: 0.1
+  jumpBufferTime: 0.12
+  maxAirJumps: 1
+  airJumpHeight: 2.4
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
