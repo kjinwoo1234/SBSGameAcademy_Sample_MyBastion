@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 346bc5e0b20c7264091bbf3aa6856d87, type: 3}
   m_Name: SkeletonData
   m_EditorClassIdentifier: Assembly-CSharp::Bastion.Enemy.EnemyData
-  PatrolSpeed: 1.5
-  ChaseSpeed: 3
+  PatrolSpeed: 1.2
+  ChaseSpeed: 2.4
   PatrolRadius: 3
   TargetLayer:
     serializedVersion: 2
@@ -23,26 +23,26 @@ MonoBehaviour:
     m_Bits: 64
   DetectRange: 7
   LoseRange: 11
-  AttackRange: 1.8
+  AttackRange: 1.9
   Attack:
     AnimationState: Attack
     Duration: 0.8
-    ActiveStart: 0.4
-    ActiveEnd: 0.55
+    ActiveStart: 0.58
+    ActiveEnd: 0.7
     CancelTime: 0.8
     Damage: 15
     Knockback: 5
     HitStop: 0.05
     Lunge: 0
-    HitboxOffset: {x: 1.3, y: 1.1}
-    HitboxSize: {x: 2.2, y: 1.8}
-  AttackCooldown: 1.2
+    HitboxOffset: {x: 1.6, y: 1.2}
+    HitboxSize: {x: 2.8, y: 2}
+  AttackCooldown: 1.4
   ProjectilePrefab: {fileID: 0}
   ProjectileSpawnOffset: {x: 0.8, y: 1.2}
   ProjectileSpeed: 7
   PreferredDistance: 5
-  BlockChance: 0
+  BlockChance: 0.3
   BlockDuration: 0.35
   HurtDuration: 0.3
-  KnockbackResistance: 0
+  KnockbackResistance: 0.3
   CorpseLifetime: 2

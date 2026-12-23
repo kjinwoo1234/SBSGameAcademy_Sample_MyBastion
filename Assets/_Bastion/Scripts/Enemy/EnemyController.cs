@@ -24,13 +24,19 @@ namespace Bastion.Enemy
         public Vector2 HomePosition { get; private set; }
         public float LastAttackTime { get; set; } = float.NegativeInfinity;
         public Vector2 Velocity => body.linearVelocity;
+        public float DistanceToTarget => Target == null ? float.PositiveInfinity : Vector2.Distance(transform.position, Target.position);
+        public float HorizontalDirectionToTarget => Target == null ? FacingDirection : Mathf.Sign(Target.position.x - transform.position.x);
 
         public EnemyHurtState HurtState { get; private set; }
         public EnemyDeadState DeadState { get; private set; }
+        public EnemyBlockState BlockState { get; private set; }
 
         /// <summary>피격/방어가 끝난 뒤 돌아갈 기본 전투 상태.</summary>
         public abstract IState CombatState { get; }
         protected abstract IState InitialState { get; }
+
+        /// <summary>공격을 내지르는 순간 (근접 판정 시작, 투사체 발사). 효과음 등 연출용.</summary>
+        public event System.Action AttackReleased;
 
         protected virtual void Awake()
         {
@@ -39,18 +45,22 @@ namespace Bastion.Enemy
             HomePosition = transform.position;
             HurtState = new EnemyHurtState(this);
             DeadState = new EnemyDeadState(this);
+            BlockState = new EnemyBlockState(this);
+            Health.BlockFilter = ShouldBlock;
         }
 
         protected virtual void OnEnable()
         {
             Health.Damaged += OnDamaged;
             Health.Died += OnDied;
+            Health.Blocked += OnBlocked;
         }
 
         protected virtual void OnDisable()
         {
             Health.Damaged -= OnDamaged;
             Health.Died -= OnDied;
+            Health.Blocked -= OnBlocked;
         }
 
         protected virtual void Start()
@@ -63,6 +73,20 @@ namespace Bastion.Enemy
         protected virtual void Update() => StateMachine.Tick();
 
         protected virtual void FixedUpdate() => StateMachine.FixedTick();
+
+        public bool CanSeeTarget(float range)
+        {
+            if (Target == null || DistanceToTarget > range)
+                return false;
+            var targetHealth = Target.GetComponent<Health>();
+            if (targetHealth != null && targetHealth.IsDead)
+                return false;
+
+            // 벽 너머의 대상은 보지 못한다.
+            Vector2 eye = (Vector2)transform.position + Vector2.up * 1f;
+            Vector2 to = (Vector2)Target.position + Vector2.up * 1f - eye;
+            return !Physics2D.Raycast(eye, to.normalized, to.magnitude, data.GroundLayer);
+        }
 
         /// <summary>앞에 벽이 있거나 발밑 앞쪽이 낭떠러지면 true.</summary>
         public bool IsBlockedAhead()
@@ -97,11 +121,24 @@ namespace Bastion.Enemy
                 animator.Play(stateName, 0, 0f);
         }
 
+        public void RaiseAttackReleased() => AttackReleased?.Invoke();
+
         void OnDamaged(DamageInfo info)
         {
             if (!Health.IsDead)
                 HurtState.Begin(info);
         }
+
+        bool ShouldBlock(DamageInfo info)
+        {
+            if (data.BlockChance <= 0f || StateMachine.CurrentState == HurtState)
+                return false;
+            // 정면에서 들어온 공격만 막는다 (공격 방향이 내가 바라보는 방향의 반대).
+            bool fromFront = Mathf.Sign(info.Direction.x) == -FacingDirection;
+            return fromFront && Random.value < data.BlockChance;
+        }
+
+        void OnBlocked(DamageInfo info) => StateMachine.ChangeState(BlockState);
 
         void OnDied()
         {
@@ -110,6 +147,16 @@ namespace Bastion.Enemy
             body.bodyType = RigidbodyType2D.Kinematic;
             body.linearVelocity = Vector2.zero;
             Destroy(gameObject, data.CorpseLifetime);
+        }
+
+        protected virtual void OnDrawGizmosSelected()
+        {
+            if (data == null)
+                return;
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireSphere(transform.position, data.DetectRange);
+            Gizmos.color = Color.red;
+            HitboxQuery.DrawGizmo(transform, Application.isPlaying ? FacingDirection : 1, data.Attack);
         }
     }
 }

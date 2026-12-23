@@ -40,4 +40,24 @@ namespace Bastion.Enemy
 
         public override void Enter() => Enemy.PlayAnimation("Death");
     }
+
+    public sealed class EnemyBlockState : EnemyState
+    {
+        float endTime;
+
+        public EnemyBlockState(EnemyController enemy) : base(enemy) { }
+
+        public override void Enter()
+        {
+            endTime = Time.time + Enemy.Data.BlockDuration;
+            Enemy.Stop();
+            Enemy.PlayAnimation("Block");
+        }
+
+        public override void Tick()
+        {
+            if (Time.time >= endTime)
+                Enemy.StateMachine.ChangeState(Enemy.CombatState);
+        }
+    }
 }
