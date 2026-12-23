@@ -15,6 +15,8 @@ GameObject:
   - component: {fileID: 6337280328653855237}
   - component: {fileID: 3573861136401653593}
   - component: {fileID: 8407497864329509281}
+  - component: {fileID: 8154369260462045968}
+  - component: {fileID: 1575019937150651814}
   m_Layer: 8
   m_Name: Boss_FallenWarden
   m_TagString: Untagged
@@ -172,6 +174,43 @@ MonoBehaviour:
   telegraph: {fileID: 5036818689275795101}
   arenaFloorY: 0
   arenaRangeX: {x: -10, y: 10}
+--- !u!114 &8154369260462045968
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3407147019873490652}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 337bbcf07b2231949a0819502c5a4573, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bastion.Audio.HealthSounds
+  hurtSound: {fileID: 8300000, guid: b384d88605489c7469ac7e794ce698e4, type: 3}
+  blockSound: {fileID: 0}
+  deathSound: {fileID: 8300000, guid: a47a785d2dd4878459744b963a3ef314, type: 3}
+  healSound: {fileID: 0}
+--- !u!114 &1575019937150651814
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3407147019873490652}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed1fbb7f5fcb9b44291ddd6dc56f17ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bastion.Audio.BossSounds
+  sounds:
+  - Action: Attack
+    Clip: {fileID: 8300000, guid: dc8a128cfaebdee4891ea02a0cf2e67b, type: 3}
+  - Action: Skill
+    Clip: {fileID: 8300000, guid: 147aa8bc0e3354341b75995b2761d0e0, type: 3}
+  - Action: Summon
+    Clip: {fileID: 8300000, guid: f808d57f12c829b4fbdcce0fd8e12624, type: 3}
+  - Action: Phase
+    Clip: {fileID: 8300000, guid: cc6b9c691c79e13458222d0e1ee31c86, type: 3}
 --- !u!1 &3740045997393047734
 GameObject:
   m_ObjectHideFlags: 0

@@ -107,6 +107,8 @@ GameObject:
   - component: {fileID: 4315551262292517282}
   - component: {fileID: 964258736464853007}
   - component: {fileID: 7355135372782170102}
+  - component: {fileID: 5832997247353337084}
+  - component: {fileID: 1886134034452204185}
   m_Layer: 8
   m_Name: Wizard
   m_TagString: Untagged
@@ -262,6 +264,35 @@ MonoBehaviour:
   animator: {fileID: 517291542653075971}
   bodyCollider: {fileID: 973854810796486371}
   telegraph: {fileID: 6350281800203702351}
+--- !u!114 &5832997247353337084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6134429672513565198}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 337bbcf07b2231949a0819502c5a4573, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bastion.Audio.HealthSounds
+  hurtSound: {fileID: 8300000, guid: b384d88605489c7469ac7e794ce698e4, type: 3}
+  blockSound: {fileID: 0}
+  deathSound: {fileID: 8300000, guid: a47a785d2dd4878459744b963a3ef314, type: 3}
+  healSound: {fileID: 0}
+--- !u!114 &1886134034452204185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6134429672513565198}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d8bceb90ad46ec44aa296658eadd9dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bastion.Audio.EnemySounds
+  attackSound: {fileID: 8300000, guid: ed01b69133a9a7f43951745276c88827, type: 3}
 --- !u!1001 &3074778363097633568
 PrefabInstance:
   m_ObjectHideFlags: 0

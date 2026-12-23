@@ -854,6 +854,7 @@ MonoBehaviour:
   boss: {fileID: 538198413}
   gate: {fileID: 433208453}
   bossHud: {fileID: 2051778055}
+  bossMusic: {fileID: 8300000, guid: d234865b28bc5c14ba6ac41545205ac9, type: 3}
 --- !u!61 &164714121
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -58522,7 +58523,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2022263114}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &903351365
@@ -60697,6 +60699,8 @@ MonoBehaviour:
   - {fileID: 3263953724056076451, guid: 3cc6febafe23e77499c8aeb7238f1488, type: 3}
   - {fileID: 8891129485031403020, guid: 3cc6febafe23e77499c8aeb7238f1488, type: 3}
   charactersPerSecond: 30
+  blipSound: {fileID: 8300000, guid: 52b7711cf8d5761458529fb3124f72de, type: 3}
+  blipEvery: 2
 --- !u!224 &1368821109
 RectTransform:
   m_ObjectHideFlags: 0
@@ -62361,6 +62365,72 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 02ceb0a993388eb44baa23c01c36e80d, type: 3}
+--- !u!1001 &2022263113
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 888362866}
+    m_Modifications:
+    - target: {fileID: 2887726796314491011, guid: 8ce673c433ef76b4abc41d29ca55e8f6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2887726796314491011, guid: 8ce673c433ef76b4abc41d29ca55e8f6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2887726796314491011, guid: 8ce673c433ef76b4abc41d29ca55e8f6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2887726796314491011, guid: 8ce673c433ef76b4abc41d29ca55e8f6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2887726796314491011, guid: 8ce673c433ef76b4abc41d29ca55e8f6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2887726796314491011, guid: 8ce673c433ef76b4abc41d29ca55e8f6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2887726796314491011, guid: 8ce673c433ef76b4abc41d29ca55e8f6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2887726796314491011, guid: 8ce673c433ef76b4abc41d29ca55e8f6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2887726796314491011, guid: 8ce673c433ef76b4abc41d29ca55e8f6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2887726796314491011, guid: 8ce673c433ef76b4abc41d29ca55e8f6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5680536066902389602, guid: 8ce673c433ef76b4abc41d29ca55e8f6, type: 3}
+      propertyPath: startMusic
+      value: 
+      objectReference: {fileID: 8300000, guid: 9bdce0de0db764d4fb3411b37e8c6e71, type: 3}
+    - target: {fileID: 6994128545358388015, guid: 8ce673c433ef76b4abc41d29ca55e8f6, type: 3}
+      propertyPath: m_Name
+      value: SoundManager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8ce673c433ef76b4abc41d29ca55e8f6, type: 3}
+--- !u!4 &2022263114 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2887726796314491011, guid: 8ce673c433ef76b4abc41d29ca55e8f6, type: 3}
+  m_PrefabInstance: {fileID: 2022263113}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2033233042
 GameObject:
   m_ObjectHideFlags: 0

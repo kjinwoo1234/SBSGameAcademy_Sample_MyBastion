@@ -1,4 +1,5 @@
 using System;
+using Bastion.Audio;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -19,6 +20,9 @@ namespace Bastion.Dialogue
         [Tooltip("대화를 넘기는 입력 (예: 상호작용, 공격)")]
         [SerializeField] InputActionReference[] advanceActions;
         [SerializeField, Min(1f)] float charactersPerSecond = 30f;
+        [SerializeField] AudioClip blipSound;
+        [Tooltip("몇 글자마다 소리를 낼지")]
+        [SerializeField, Min(1)] int blipEvery = 2;
 
         public static bool IsOpen { get; private set; }
 
@@ -100,8 +104,11 @@ namespace Bastion.Dialogue
 
             if (IsTyping)
             {
+                int before = bodyLabel.maxVisibleCharacters;
                 visibleCount += charactersPerSecond * Time.unscaledDeltaTime;
                 bodyLabel.maxVisibleCharacters = Mathf.Min(Mathf.FloorToInt(visibleCount), bodyLabel.textInfo.characterCount);
+                if (bodyLabel.maxVisibleCharacters / blipEvery != before / blipEvery)
+                    SoundManager.PlaySfx(blipSound, 0.6f);
             }
 
             nextIndicator.SetActive(!IsTyping);

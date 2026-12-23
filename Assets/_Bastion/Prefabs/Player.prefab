@@ -19,6 +19,8 @@ GameObject:
   - component: {fileID: 1608664693534583360}
   - component: {fileID: 2559098940267396963}
   - component: {fileID: 6983712557577126566}
+  - component: {fileID: 6212891031522952728}
+  - component: {fileID: 3416433944348953074}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -272,6 +274,42 @@ MonoBehaviour:
   finisherShakeForce: 0.35
   hurtShakeForce: 0.5
   hurtHitStop: 0.08
+--- !u!114 &6212891031522952728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5400290965315763341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 337bbcf07b2231949a0819502c5a4573, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bastion.Audio.HealthSounds
+  hurtSound: {fileID: 8300000, guid: f3cef545d9312fe4ea1c3d63630290f8, type: 3}
+  blockSound: {fileID: 8300000, guid: 0933fa2e800f4c549970497811f60c78, type: 3}
+  deathSound: {fileID: 8300000, guid: 536839901dd12f440989cec27e6e9101, type: 3}
+  healSound: {fileID: 8300000, guid: 0a8e494b35396ea4987600a2f879dd60, type: 3}
+--- !u!114 &3416433944348953074
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5400290965315763341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b8e461e922d47e44b0d0fbf7ccfbc22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bastion.Audio.PlayerSounds
+  jumpSound: {fileID: 8300000, guid: 6058311d9c619b743a10b89e762949d1, type: 3}
+  airJumpSound: {fileID: 8300000, guid: 4f208e5269b6b414bb9b2552e0549c6a, type: 3}
+  rollSound: {fileID: 8300000, guid: 56083a71fabaaf54aaec91ed0d67d3eb, type: 3}
+  swingSounds:
+  - {fileID: 8300000, guid: 6e4d6acdd04552d4e892fe9e00d0cc74, type: 3}
+  - {fileID: 8300000, guid: 7fccf895ca1595643b74a85792010dad, type: 3}
+  - {fileID: 8300000, guid: f3ac6e06fdf5c914e8380f705ae28752, type: 3}
+  hitSound: {fileID: 8300000, guid: 664c107e36bf87144bbb61e7ec53ae94, type: 3}
 --- !u!1 &6997322131407330368
 GameObject:
   m_ObjectHideFlags: 0

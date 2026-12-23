@@ -468,3 +468,4 @@ MonoBehaviour:
   inactiveSprite: {fileID: 21300000, guid: ee6cccbc1aaeae8499b5cedde23408f9, type: 3}
   activeSprite: {fileID: 21300000, guid: ee6cccbc1aaeae8499b5cedde23408f9, type: 3}
   activeOnly: {fileID: 540650391173947480}
+  activateSound: {fileID: 8300000, guid: f83379b998a0d4e48a27201ca8ec2c05, type: 3}

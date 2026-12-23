@@ -15,6 +15,8 @@ GameObject:
   - component: {fileID: 4610306829042272179}
   - component: {fileID: 3386505629696879924}
   - component: {fileID: 1738492127627326217}
+  - component: {fileID: 3322792675554901397}
+  - component: {fileID: 3743292276375515925}
   m_Layer: 8
   m_Name: Skeleton
   m_TagString: Untagged
@@ -170,6 +172,35 @@ MonoBehaviour:
   animator: {fileID: 6846986260262828115}
   bodyCollider: {fileID: 6147762796032468969}
   telegraph: {fileID: 4269063698357249008}
+--- !u!114 &3322792675554901397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3198590252129186531}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 337bbcf07b2231949a0819502c5a4573, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bastion.Audio.HealthSounds
+  hurtSound: {fileID: 8300000, guid: b384d88605489c7469ac7e794ce698e4, type: 3}
+  blockSound: {fileID: 8300000, guid: 0933fa2e800f4c549970497811f60c78, type: 3}
+  deathSound: {fileID: 8300000, guid: a47a785d2dd4878459744b963a3ef314, type: 3}
+  healSound: {fileID: 0}
+--- !u!114 &3743292276375515925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3198590252129186531}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d8bceb90ad46ec44aa296658eadd9dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bastion.Audio.EnemySounds
+  attackSound: {fileID: 8300000, guid: d756d9d13bc7b574eb803514722db02c, type: 3}
 --- !u!1 &4964842305758098592
 GameObject:
   m_ObjectHideFlags: 0

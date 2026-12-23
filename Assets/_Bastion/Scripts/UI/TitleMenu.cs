@@ -1,4 +1,4 @@
-// using Bastion.Audio;
+using Bastion.Audio;
 using Bastion.Core;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -16,7 +16,7 @@ namespace Bastion.UI
         [SerializeField] Button settingsButton;
         [SerializeField] Button quitButton;
         // [SerializeField] SettingsPanel settingsPanel;
-        // [SerializeField] AudioClip confirmSound;
+        [SerializeField] AudioClip confirmSound;
 
         void Awake()
         {
@@ -35,7 +35,7 @@ namespace Bastion.UI
 
         void StartGame()
         {
-            // SoundManager.PlaySfx(confirmSound);
+            SoundManager.PlaySfx(confirmSound);
             // 새 게임은 처음부터 시작한다.
             CheckpointSystem.Clear();
             SceneManager.LoadScene(firstStageScene);
@@ -43,7 +43,7 @@ namespace Bastion.UI
 
         void OpenSettings()
         {
-            // SoundManager.PlaySfx(confirmSound);
+            SoundManager.PlaySfx(confirmSound);
             // settingsPanel.Open();
         }
 

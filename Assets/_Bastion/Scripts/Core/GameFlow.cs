@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Bastion.Audio;
 using Bastion.Combat;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -58,6 +59,7 @@ namespace Bastion.Core
 
         IEnumerator ClearAfterDelay()
         {
+            SoundManager.StopMusic(victoryDelay);
             yield return new WaitForSecondsRealtime(victoryDelay);
             StageCleared?.Invoke();
 

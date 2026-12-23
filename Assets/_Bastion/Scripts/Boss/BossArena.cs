@@ -1,3 +1,4 @@
+using Bastion.Audio;
 using UnityEngine;
 
 namespace Bastion.Boss
@@ -9,6 +10,7 @@ namespace Bastion.Boss
         [SerializeField] BossController boss;
         [SerializeField] GameObject gate;
         [SerializeField] GameObject bossHud;
+        [SerializeField] AudioClip bossMusic;
 
         bool started;
 
@@ -28,6 +30,7 @@ namespace Bastion.Boss
             if (gate != null) gate.SetActive(true);
             if (bossHud != null) bossHud.SetActive(true);
             boss.Activate();
+            SoundManager.PlayMusic(bossMusic);
         }
     }
 }

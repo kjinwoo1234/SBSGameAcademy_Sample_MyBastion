@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Bastion.Combat;
+using Bastion.Core;
 using UnityEngine;
 
 namespace Bastion.Hazards
@@ -44,6 +45,10 @@ namespace Bastion.Hazards
         static readonly Collider2D[] Buffer = new Collider2D[8];
         int lastCycle = -1;
         float enabledTime;
+
+        [Header("Sound (optional)")]
+        [Tooltip("작동할 때 재생할 소리. 함정 위치에서 나도록 AudioSource의 Spatial Blend를 3D로 둔다")]
+        [SerializeField] AudioSource activeSound;
 
         public Phase CurrentPhase { get; private set; } = Phase.Idle;
         public int CurrentFrame { get; private set; }
@@ -101,6 +106,12 @@ namespace Bastion.Hazards
             if (phase == Phase.Warning && CurrentPhase != Phase.Warning && telegraph != null)
                 telegraph.Play((activeFrames.x - frame) / frameRate);
             CurrentFrame = frame;
+            if (phase == Phase.Active && CurrentPhase != Phase.Active && activeSound != null)
+            {
+                // SoundManager를 거치지 않는 위치 소리라서 효과음 볼륨 설정을 직접 반영한다.
+                activeSound.volume = GameSettings.SfxVolume;
+                activeSound.Play();
+            }
             CurrentPhase = phase;
             if (spriteRenderer != null && frames != null && frame < frames.Length)
                 spriteRenderer.sprite = frames[frame];
