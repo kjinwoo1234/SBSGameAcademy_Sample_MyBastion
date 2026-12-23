@@ -13,6 +13,9 @@ namespace Bastion.Player
         [SerializeField] InputActionReference jumpAction;
         [SerializeField] InputActionReference dashAction;
         [SerializeField] InputActionReference attackAction;
+        [SerializeField] InputActionReference interactAction;
+        [Tooltip("상호작용 입력을 보관하는 시간 (실시간)")]
+        [SerializeField, Min(0f)] float interactBufferTime = 0.2f;
 
         const float NotPressed = float.NegativeInfinity;
 
@@ -21,6 +24,7 @@ namespace Bastion.Player
         public float LastJumpPressedTime { get; private set; } = NotPressed;
         public float LastDashPressedTime { get; private set; } = NotPressed;
         public float LastAttackPressedTime { get; private set; } = NotPressed;
+        public float LastInteractPressedTime { get; private set; } = NotPressed;
 
         void OnEnable()
         {
@@ -31,6 +35,11 @@ namespace Bastion.Player
             attackAction.action.Enable();
             dashAction.action.performed += OnDashPerformed;
             attackAction.action.performed += OnAttackPerformed;
+            if (interactAction != null)
+            {
+                interactAction.action.Enable();
+                interactAction.action.performed += OnInteractPerformed;
+            }
         }
 
         void OnDisable()
@@ -38,6 +47,11 @@ namespace Bastion.Player
             jumpAction.action.performed -= OnJumpPerformed;
             dashAction.action.performed -= OnDashPerformed;
             attackAction.action.performed -= OnAttackPerformed;
+            if (interactAction != null)
+                interactAction.action.performed -= OnInteractPerformed;
+            // 꺼지는 순간의 이동 값이 남지 않게 비운다.
+            MoveX = 0f;
+            JumpHeld = false;
         }
 
         void Update()
@@ -49,9 +63,19 @@ namespace Bastion.Player
         void OnJumpPerformed(InputAction.CallbackContext context) => LastJumpPressedTime = Time.time;
         void OnDashPerformed(InputAction.CallbackContext context) => LastDashPressedTime = Time.time;
         void OnAttackPerformed(InputAction.CallbackContext context) => LastAttackPressedTime = Time.time;
+        void OnInteractPerformed(InputAction.CallbackContext _) => LastInteractPressedTime = Time.unscaledTime;
 
         public void ConsumeJump() => LastJumpPressedTime = NotPressed;
         public void ConsumeDash() => LastDashPressedTime = NotPressed;
         public void ConsumeAttack() => LastAttackPressedTime = NotPressed;
+
+        /// <summary>상호작용 키가 보관 시간 안에 눌렸으면 true를 돌려주고 입력을 소비한다.</summary>
+        public bool ConsumeInteract()
+        {
+            if (Time.unscaledTime - LastInteractPressedTime > interactBufferTime)
+                return false;
+            LastInteractPressedTime = NotPressed;
+            return true;
+        }
     }
 }

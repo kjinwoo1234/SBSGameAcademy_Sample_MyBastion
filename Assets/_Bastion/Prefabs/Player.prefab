@@ -58,6 +58,8 @@ MonoBehaviour:
   jumpAction: {fileID: 7191430048141924356, guid: 3cc6febafe23e77499c8aeb7238f1488, type: 3}
   dashAction: {fileID: -6647044383722285743, guid: 3cc6febafe23e77499c8aeb7238f1488, type: 3}
   attackAction: {fileID: 8891129485031403020, guid: 3cc6febafe23e77499c8aeb7238f1488, type: 3}
+  interactAction: {fileID: 3263953724056076451, guid: 3cc6febafe23e77499c8aeb7238f1488, type: 3}
+  interactBufferTime: 0.2
 --- !u!114 &5695789412432670346
 MonoBehaviour:
   m_ObjectHideFlags: 0
