@@ -15,7 +15,7 @@ namespace Bastion.UI
         [SerializeField] Button startButton;
         [SerializeField] Button settingsButton;
         [SerializeField] Button quitButton;
-        // [SerializeField] SettingsPanel settingsPanel;
+        [SerializeField] SettingsPanel settingsPanel;
         [SerializeField] AudioClip confirmSound;
 
         void Awake()
@@ -23,8 +23,8 @@ namespace Bastion.UI
             startButton.onClick.AddListener(StartGame);
             settingsButton.onClick.AddListener(OpenSettings);
             quitButton.onClick.AddListener(Quit);
-            // settingsPanel.Closed += OnSettingsClosed;
-            // settingsPanel.gameObject.SetActive(false);
+            settingsPanel.Closed += OnSettingsClosed;
+            settingsPanel.gameObject.SetActive(false);
         }
 
         void Start()
@@ -44,7 +44,7 @@ namespace Bastion.UI
         void OpenSettings()
         {
             SoundManager.PlaySfx(confirmSound);
-            // settingsPanel.Open();
+            settingsPanel.Open();
         }
 
         void OnSettingsClosed() => Select(settingsButton);
