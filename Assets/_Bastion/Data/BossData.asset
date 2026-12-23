@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bc2d21fcbd825f46996187611a2f6ed, type: 3}
+  m_Name: BossData
+  m_EditorClassIdentifier: Assembly-CSharp::Bastion.Boss.BossData
+  TargetLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  HoverHeight: 0.6
+  MoveSpeed: 3
+  FarDistance: 6
+  FarSpeedMultiplier: 2
+  BobAmplitude: 0.15
+  BobFrequency: 1.5
+  IdleTime: 0.9
+  SlashRange: 3.2
+  SpikeRange: 2.8
+  MaxChaseTime: 2.5
+  TelegraphTime: 0.5
+  Phase2TelegraphMultiplier: 0.7
+  SlashAnimation: Attack
+  SlashDuration: 1.1
+  SlashHits:
+  - AnimationState: Attack
+    Duration: 1.1
+    ActiveStart: 0.22
+    ActiveEnd: 0.38
+    CancelTime: 0.2
+    Damage: 18
+    Knockback: 6
+    HitStop: 0.05
+    Lunge: 2
+    HitboxOffset: {x: 2.3, y: 1.2}
+    HitboxSize: {x: 4.2, y: 3.6}
+  - AnimationState: Attack
+    Duration: 1.1
+    ActiveStart: 0.66
+    ActiveEnd: 0.82
+    CancelTime: 0.2
+    Damage: 18
+    Knockback: 8
+    HitStop: 0.05
+    Lunge: 2
+    HitboxOffset: {x: 2.3, y: 1.2}
+    HitboxSize: {x: 4.2, y: 3.6}
+  SpikeAnimation: Skill
+  Spike:
+    AnimationState: Skill
+    Duration: 1
+    ActiveStart: 0.4
+    ActiveEnd: 0.6
+    CancelTime: 0.2
+    Damage: 25
+    Knockback: 10
+    HitStop: 0.05
+    Lunge: 2
+    HitboxOffset: {x: 0, y: 1.2}
+    HitboxSize: {x: 6.4, y: 3.6}
+  SummonAnimation: Summon
+  SummonDuration: 0.9
+  SummonSpawnTime: 0.55
+  MinionPrefab: {fileID: 717919807624941657, guid: b44499fb98feb8e4c819cfeb5c4802e9, type: 3}
+  MinionCount: 2
+  MaxMinionsAlive: 4
+  Phase2HealthRatio: 0.5
+  Phase2SpeedMultiplier: 1.35
+  Phase2IdleMultiplier: 0.6
+  PhaseAnimation: Phase
+  PhaseDuration: 1.4
+  CorpseLifetime: 3
