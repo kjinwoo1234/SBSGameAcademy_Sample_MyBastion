@@ -36,6 +36,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3088198881960825004}
+  - {fileID: 4881650203709774514}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &6846986260262828115
@@ -168,6 +169,7 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: 64f2a9ab4e10edb4780ab7770b09a4e8, type: 2}
   animator: {fileID: 6846986260262828115}
   bodyCollider: {fileID: 6147762796032468969}
+  telegraph: {fileID: 4269063698357249008}
 --- !u!1 &4964842305758098592
 GameObject:
   m_ObjectHideFlags: 0
@@ -260,3 +262,76 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1001 &5311353469660143775
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4806310055973538875}
+    m_Modifications:
+    - target: {fileID: 723581077564963373, guid: d5f35e8e521ceb24db9d1489c2241527, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 723581077564963373, guid: d5f35e8e521ceb24db9d1489c2241527, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 723581077564963373, guid: d5f35e8e521ceb24db9d1489c2241527, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 723581077564963373, guid: d5f35e8e521ceb24db9d1489c2241527, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 723581077564963373, guid: d5f35e8e521ceb24db9d1489c2241527, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 723581077564963373, guid: d5f35e8e521ceb24db9d1489c2241527, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 723581077564963373, guid: d5f35e8e521ceb24db9d1489c2241527, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 723581077564963373, guid: d5f35e8e521ceb24db9d1489c2241527, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 723581077564963373, guid: d5f35e8e521ceb24db9d1489c2241527, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 723581077564963373, guid: d5f35e8e521ceb24db9d1489c2241527, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3087349500185811274, guid: d5f35e8e521ceb24db9d1489c2241527, type: 3}
+      propertyPath: m_Name
+      value: Telegraph
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d5f35e8e521ceb24db9d1489c2241527, type: 3}
+--- !u!114 &4269063698357249008 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8253819418027017071, guid: d5f35e8e521ceb24db9d1489c2241527, type: 3}
+  m_PrefabInstance: {fileID: 5311353469660143775}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9c3a176e78859b4cb9974dbbc892d8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bastion.Combat.AttackTelegraph
+--- !u!4 &4881650203709774514 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 723581077564963373, guid: d5f35e8e521ceb24db9d1489c2241527, type: 3}
+  m_PrefabInstance: {fileID: 5311353469660143775}
+  m_PrefabAsset: {fileID: 0}

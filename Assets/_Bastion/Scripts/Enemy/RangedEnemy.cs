@@ -68,6 +68,8 @@ namespace Bastion.Enemy
                 Enemy.Stop();
                 Enemy.LastAttackTime = Time.time;
                 Enemy.PlayAnimation(Enemy.Data.Attack.AnimationState);
+                // 판정 시작 직전까지 무기 주변으로 입자가 모인다.
+                Enemy.PlayTelegraph(Enemy.Data.Attack.ActiveStart);
             }
 
             public override void FixedTick()

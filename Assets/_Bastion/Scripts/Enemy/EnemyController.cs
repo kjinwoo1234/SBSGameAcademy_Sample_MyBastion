@@ -13,6 +13,7 @@ namespace Bastion.Enemy
         [SerializeField] protected EnemyData data;
         [SerializeField] Animator animator;
         [SerializeField] Collider2D bodyCollider;
+        [SerializeField] AttackTelegraph telegraph;
 
         Rigidbody2D body;
 
@@ -123,8 +124,21 @@ namespace Bastion.Enemy
 
         public void RaiseAttackReleased() => AttackReleased?.Invoke();
 
+        public void PlayTelegraph(float duration)
+        {
+            if (telegraph != null)
+                telegraph.Play(duration);
+        }
+
+        void StopTelegraph()
+        {
+            if (telegraph != null)
+                telegraph.Stop();
+        }
+
         void OnDamaged(DamageInfo info)
         {
+            StopTelegraph();
             if (!Health.IsDead)
                 HurtState.Begin(info);
         }
@@ -138,10 +152,15 @@ namespace Bastion.Enemy
             return fromFront && Random.value < data.BlockChance;
         }
 
-        void OnBlocked(DamageInfo info) => StateMachine.ChangeState(BlockState);
+        void OnBlocked(DamageInfo info)
+        {
+            StopTelegraph();
+            StateMachine.ChangeState(BlockState);
+        }
 
         void OnDied()
         {
+            StopTelegraph();
             StateMachine.ChangeState(DeadState);
             bodyCollider.enabled = false;
             body.bodyType = RigidbodyType2D.Kinematic;
