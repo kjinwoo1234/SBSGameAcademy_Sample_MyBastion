@@ -64,6 +64,17 @@ namespace Bastion.Combat
             return true;
         }
 
+        /// <summary>무적과 방어를 무시하고 즉시 사망시킨다 (낙사 등).</summary>
+        public void Kill()
+        {
+            if (IsDead)
+                return;
+
+            Current = 0;
+            Changed?.Invoke(Current, maxHealth);
+            Died?.Invoke();
+        }
+
         public void ResetHealth()
         {
             Current = maxHealth;
