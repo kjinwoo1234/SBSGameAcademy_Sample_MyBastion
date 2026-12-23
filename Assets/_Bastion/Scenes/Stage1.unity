@@ -58508,6 +58508,8 @@ MonoBehaviour:
   boss: {fileID: 538198415}
   respawnDelay: 2.5
   victoryDelay: 2
+  sceneAfterClear: Title
+  sceneAfterClearDelay: 4
 --- !u!4 &888362866
 Transform:
   m_ObjectHideFlags: 0

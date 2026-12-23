@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Bastion/Scenes/Title.unity
+    guid: cfe6b515bad547244aa69a51e0b45d9c
+  - enabled: 1
     path: Assets/_Bastion/Scenes/Stage1.unity
     guid: fd2ff95dd4569a74c807ee60dd82a219
   m_configObjects:
