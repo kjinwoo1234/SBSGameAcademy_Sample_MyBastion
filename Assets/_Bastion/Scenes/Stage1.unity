@@ -56929,6 +56929,7 @@ GameObject:
   - component: {fileID: 1364461301}
   - component: {fileID: 1364461300}
   - component: {fileID: 1364461305}
+  - component: {fileID: 1364461306}
   m_Layer: 7
   m_Name: Player
   m_TagString: Untagged
@@ -57065,6 +57066,19 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1364461306
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1364461299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 024557f11cc05eb4587af0ed27064521, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bastion.Player.PlayerAnimator
+  animator: {fileID: 1364461305}
 --- !u!1 &1685688269
 GameObject:
   m_ObjectHideFlags: 0

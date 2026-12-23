@@ -18,6 +18,7 @@ namespace Bastion.Player
         public PlayerMovementData Data => data;
         public int FacingDirection { get; private set; } = 1;
         public bool IsGrounded { get; private set; }
+        public Vector2 Velocity => body.linearVelocity;
         public float LastGroundedTime { get; private set; } = float.NegativeInfinity;
         public int AirJumpsRemaining { get; private set; }
 
