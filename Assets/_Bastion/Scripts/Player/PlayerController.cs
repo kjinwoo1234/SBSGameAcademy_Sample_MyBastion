@@ -8,45 +8,21 @@ namespace Bastion.Player
     [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D), typeof(PlayerInputReader))]
     public sealed class PlayerController : MonoBehaviour
     {
-        [Header("Run")]
-        [SerializeField] float maxRunSpeed = 7f;
-        [SerializeField] float groundAcceleration = 70f;
-        [SerializeField] float groundDeceleration = 90f;
-        [SerializeField] float airAcceleration = 45f;
-        [SerializeField] float airDeceleration = 35f;
-
-        [Header("Jump")]
-        [SerializeField] float jumpHeight = 3.2f;
-        [SerializeField] float timeToJumpApex = 0.38f;
-        [SerializeField] float jumpCutGravityMultiplier = 2.5f;
-        [SerializeField] float fallGravityMultiplier = 1.7f;
-        [SerializeField] float maxFallSpeed = 20f;
-        [SerializeField] float coyoteTime = 0.1f;
-        [SerializeField] float jumpBufferTime = 0.12f;
-        [SerializeField] int maxAirJumps = 1;
-        [SerializeField] float airJumpHeight = 2.4f;
-
-        [Header("Ground Check")]
-        [SerializeField] LayerMask groundLayer;
-        [SerializeField] float groundCheckDistance = 0.1f;
+        [SerializeField] PlayerMovementData data;
 
         Rigidbody2D body;
         Collider2D bodyCollider;
         PlayerInputReader input;
         readonly RaycastHit2D[] groundHits = new RaycastHit2D[4];
 
+        public PlayerMovementData Data => data;
         public int FacingDirection { get; private set; } = 1;
         public bool IsGrounded { get; private set; }
         public float LastGroundedTime { get; private set; } = float.NegativeInfinity;
         public int AirJumpsRemaining { get; private set; }
 
-        // 점프 높이와 정점까지 걸리는 시간으로 중력과 점프 속도를 거꾸로 계산한다.
-        float Gravity => 2f * jumpHeight / (timeToJumpApex * timeToJumpApex);
-        float JumpVelocity => Gravity * timeToJumpApex;
-        float AirJumpVelocity => Mathf.Sqrt(2f * Gravity * airJumpHeight);
-
-        bool HasBufferedJump => Time.time - input.LastJumpPressedTime <= jumpBufferTime;
-        bool IsInCoyoteTime => Time.time - LastGroundedTime <= coyoteTime;
+        bool HasBufferedJump => Time.time - input.LastJumpPressedTime <= data.JumpBufferTime;
+        bool IsInCoyoteTime => Time.time - LastGroundedTime <= data.CoyoteTime;
 
         void Awake()
         {
@@ -69,11 +45,11 @@ namespace Bastion.Player
 
             if (IsGrounded)
             {
-                ApplyHorizontalMovement(groundAcceleration, groundDeceleration);
+                ApplyHorizontalMovement(data.GroundAcceleration, data.GroundDeceleration);
             }
             else
             {
-                ApplyHorizontalMovement(airAcceleration, airDeceleration);
+                ApplyHorizontalMovement(data.AirAcceleration, data.AirDeceleration);
                 ApplyGravity();
             }
         }
@@ -94,19 +70,19 @@ namespace Bastion.Player
         {
             input.ConsumeJump();
             LastGroundedTime = float.NegativeInfinity; // 코요테 시간 안에 두 번 뛰지 않게 한다
-            body.linearVelocity = new Vector2(body.linearVelocity.x, JumpVelocity);
+            body.linearVelocity = new Vector2(body.linearVelocity.x, data.JumpVelocity);
         }
 
         void AirJump()
         {
             input.ConsumeJump();
             AirJumpsRemaining--;
-            body.linearVelocity = new Vector2(body.linearVelocity.x, AirJumpVelocity);
+            body.linearVelocity = new Vector2(body.linearVelocity.x, data.AirJumpVelocity);
         }
 
         void ApplyHorizontalMovement(float acceleration, float deceleration)
         {
-            float target = input.MoveX * maxRunSpeed;
+            float target = input.MoveX * data.MaxRunSpeed;
             float rate = Mathf.Abs(target) > 0.01f ? acceleration : deceleration;
             float x = Mathf.MoveTowards(body.linearVelocity.x, target, rate * Time.fixedDeltaTime);
             body.linearVelocity = new Vector2(x, body.linearVelocity.y);
@@ -116,18 +92,18 @@ namespace Bastion.Player
         {
             float multiplier = 1f;
             if (body.linearVelocity.y < 0f)
-                multiplier = fallGravityMultiplier;
+                multiplier = data.FallGravityMultiplier;
             else if (body.linearVelocity.y > 0f && !input.JumpHeld)
-                multiplier = jumpCutGravityMultiplier;
+                multiplier = data.JumpCutGravityMultiplier;
 
-            float y = body.linearVelocity.y - Gravity * multiplier * Time.fixedDeltaTime;
-            body.linearVelocity = new Vector2(body.linearVelocity.x, Mathf.Max(y, -maxFallSpeed));
+            float y = body.linearVelocity.y - data.Gravity * multiplier * Time.fixedDeltaTime;
+            body.linearVelocity = new Vector2(body.linearVelocity.x, Mathf.Max(y, -data.MaxFallSpeed));
         }
 
         void UpdateGrounded()
         {
-            var filter = new ContactFilter2D { useLayerMask = true, layerMask = groundLayer, useTriggers = false };
-            int count = bodyCollider.Cast(Vector2.down, filter, groundHits, groundCheckDistance);
+            var filter = new ContactFilter2D { useLayerMask = true, layerMask = data.GroundLayer, useTriggers = false };
+            int count = bodyCollider.Cast(Vector2.down, filter, groundHits, data.GroundCheckDistance);
 
             IsGrounded = false;
             for (int i = 0; i < count; i++)
@@ -145,7 +121,7 @@ namespace Bastion.Player
             if (IsGrounded)
             {
                 LastGroundedTime = Time.time;
-                AirJumpsRemaining = maxAirJumps;
+                AirJumpsRemaining = data.MaxAirJumps;
             }
         }
 
