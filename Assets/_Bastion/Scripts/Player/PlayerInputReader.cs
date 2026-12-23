@@ -11,23 +11,28 @@ namespace Bastion.Player
     {
         [SerializeField] InputActionReference moveAction;
         [SerializeField] InputActionReference jumpAction;
+        [SerializeField] InputActionReference dashAction;
 
         const float NotPressed = float.NegativeInfinity;
 
         public float MoveX { get; private set; }
         public bool JumpHeld { get; private set; }
         public float LastJumpPressedTime { get; private set; } = NotPressed;
+        public float LastDashPressedTime { get; private set; } = NotPressed;
 
         void OnEnable()
         {
             moveAction.action.Enable();
             jumpAction.action.Enable();
             jumpAction.action.performed += OnJumpPerformed;
+            dashAction.action.Enable();
+            dashAction.action.performed += OnDashPerformed;
         }
 
         void OnDisable()
         {
             jumpAction.action.performed -= OnJumpPerformed;
+            dashAction.action.performed -= OnDashPerformed;
         }
 
         void Update()
@@ -37,7 +42,9 @@ namespace Bastion.Player
         }
 
         void OnJumpPerformed(InputAction.CallbackContext context) => LastJumpPressedTime = Time.time;
+        void OnDashPerformed(InputAction.CallbackContext context) => LastDashPressedTime = Time.time;
 
         public void ConsumeJump() => LastJumpPressedTime = NotPressed;
+        public void ConsumeDash() => LastDashPressedTime = NotPressed;
     }
 }

@@ -32,6 +32,14 @@ namespace Bastion.Player
         [Tooltip("공중 점프 높이")]
         [Min(0.1f)] public float AirJumpHeight = 2.4f;
 
+        [Header("Dash (Roll)")]
+        [Tooltip("구르기 이동 속도")]
+        [Min(0f)] public float DashSpeed = 8.5f;
+        [Min(0.01f)] public float DashDuration = 0.4f;
+        [Min(0f)] public float DashCooldown = 0.3f;
+        [Tooltip("구르기 중 무적 시간 (시작부터)")]
+        [Min(0f)] public float DashInvincibleTime = 0.32f;
+
         [Header("Ground Check")]
         public LayerMask GroundLayer;
         [Min(0f)] public float GroundCheckDistance = 0.1f;

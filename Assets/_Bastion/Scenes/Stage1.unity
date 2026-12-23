@@ -57028,6 +57028,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bastion.Player.PlayerInputReader
   moveAction: {fileID: -6331406369646932382, guid: 3cc6febafe23e77499c8aeb7238f1488, type: 3}
   jumpAction: {fileID: 7191430048141924356, guid: 3cc6febafe23e77499c8aeb7238f1488, type: 3}
+  dashAction: {fileID: -6647044383722285743, guid: 3cc6febafe23e77499c8aeb7238f1488, type: 3}
 --- !u!4 &1364461304
 Transform:
   m_ObjectHideFlags: 0
