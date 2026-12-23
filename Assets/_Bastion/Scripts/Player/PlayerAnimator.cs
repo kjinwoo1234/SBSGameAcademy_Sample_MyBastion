@@ -14,18 +14,29 @@ namespace Bastion.Player
         static readonly int VelocityY = Animator.StringToHash("VelocityY");
         static readonly int IsGrounded = Animator.StringToHash("IsGrounded");
         static readonly int IsDashing = Animator.StringToHash("IsDashing");
+        static readonly int InAction = Animator.StringToHash("InAction");
         static readonly int JumpState = Animator.StringToHash("Jump");
 
         PlayerController player;
 
         void Awake() => player = GetComponent<PlayerController>();
 
-        void OnEnable() => player.AirJumped += OnAirJumped;
+        void OnEnable()
+        {
+            player.AirJumped += OnAirJumped;
+            player.AttackStarted += OnAttackStarted;
+        }
 
-        void OnDisable() => player.AirJumped -= OnAirJumped;
-
+        void OnDisable()
+        {
+            player.AirJumped -= OnAirJumped;
+            player.AttackStarted -= OnAttackStarted;
+        }
         // 공중 점프는 같은 Jump 상태라 전이가 일어나지 않으므로 처음부터 다시 재생한다.
         void OnAirJumped() => animator.Play(JumpState, 0, 0f);
+
+        void OnAttackStarted(int comboIndex) =>
+            animator.Play(player.CombatData.Combo[comboIndex].AnimationState, 0, 0f);
 
         void LateUpdate()
         {
@@ -34,6 +45,7 @@ namespace Bastion.Player
             animator.SetFloat(VelocityY, player.Velocity.y);
             animator.SetBool(IsGrounded, player.IsGrounded);
             animator.SetBool(IsDashing, state == player.DashState);
+            animator.SetBool(InAction, state == player.AttackState);
         }
     }
 }

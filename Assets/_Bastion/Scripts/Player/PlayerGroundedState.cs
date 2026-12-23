@@ -8,7 +8,7 @@ namespace Bastion.Player
         {
             Player.UpdateFacing(Player.Input.MoveX);
 
-            if (Player.TryStartDash())
+            if (Player.TryStartDashOrAttack())
                 return;
 
             if (Player.HasBufferedJump)

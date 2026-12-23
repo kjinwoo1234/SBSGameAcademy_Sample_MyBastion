@@ -1,4 +1,5 @@
 using System;
+using Bastion.Combat;
 using Bastion.Core;
 using UnityEngine;
 
@@ -12,18 +13,21 @@ namespace Bastion.Player
     public sealed class PlayerController : MonoBehaviour
     {
         [SerializeField] PlayerMovementData data;
+        [SerializeField] PlayerCombatData combatData;
 
         Rigidbody2D body;
         Collider2D bodyCollider;
         readonly RaycastHit2D[] groundHits = new RaycastHit2D[4];
 
         public PlayerMovementData Data => data;
+        public PlayerCombatData CombatData => combatData;
         public PlayerInputReader Input { get; private set; }
         public StateMachine StateMachine { get; } = new StateMachine();
 
         public PlayerGroundedState GroundedState { get; private set; }
         public PlayerAirborneState AirborneState { get; private set; }
         public PlayerDashState DashState { get; private set; }
+        public PlayerAttackState AttackState { get; private set; }
 
         public bool IsGrounded { get; private set; }
         public float LastGroundedTime { get; private set; } = float.NegativeInfinity;
@@ -37,6 +41,10 @@ namespace Bastion.Player
         public event Action Jumped;
         /// <summary>공중 점프(더블점프)를 했을 때.</summary>
         public event Action AirJumped;
+        /// <summary>공격이 대상을 맞혔을 때 (동작, 맞힌 수). 히트스톱 등 연출용.</summary>
+        public event Action<AttackStep, int> AttackLanded;
+        /// <summary>콤보 동작이 시작될 때 (콤보 인덱스).</summary>
+        public event Action<int> AttackStarted;
 
         void Awake()
         {
@@ -50,6 +58,7 @@ namespace Bastion.Player
             GroundedState = new PlayerGroundedState(this);
             AirborneState = new PlayerAirborneState(this);
             DashState = new PlayerDashState(this);
+            AttackState = new PlayerAttackState(this);
         }
 
         void Start() => StateMachine.Initialize(AirborneState);
@@ -92,6 +101,7 @@ namespace Bastion.Player
 
         public bool HasBufferedJump => Time.time - Input.LastJumpPressedTime <= data.JumpBufferTime;
         public bool HasBufferedDash => Time.time - Input.LastDashPressedTime <= data.JumpBufferTime;
+        public bool HasBufferedAttack => Time.time - Input.LastAttackPressedTime <= combatData.AttackBufferTime;
         public bool IsInCoyoteTime => Time.time - LastGroundedTime <= data.CoyoteTime;
         public bool IsDashReady => Time.time - LastDashEndTime >= data.DashCooldown;
 
@@ -159,15 +169,33 @@ namespace Bastion.Player
             transform.rotation = Quaternion.Euler(0f, direction > 0 ? 0f : 180f, 0f);
         }
 
-        /// <summary>구르기 입력이 있고 구를 수 있으면 구르기 상태로 바꾼다.</summary>
-        public bool TryStartDash()
+        /// <summary>지상/공중 상태에서 공통으로 쓰는 행동 우선순위: 대시 → 공격.</summary>
+        public bool TryStartDashOrAttack()
         {
             if (HasBufferedDash && IsDashReady && (IsGrounded || CanAirDash))
             {
                 StateMachine.ChangeState(DashState);
                 return true;
             }
+            if (HasBufferedAttack)
+            {
+                AttackState.BeginCombo();
+                return true;
+            }
             return false;
+        }
+
+        internal void RaiseAttackStarted(int comboIndex) => AttackStarted?.Invoke(comboIndex);
+
+        internal void RaiseAttackLanded(AttackStep step, int hits) => AttackLanded?.Invoke(step, hits);
+
+        void OnDrawGizmosSelected()
+        {
+            if (combatData == null)
+                return;
+            Gizmos.color = Color.red;
+            foreach (var step in combatData.Combo)
+                HitboxQuery.DrawGizmo(transform, Application.isPlaying ? FacingDirection : 1, step);
         }
     }
 }

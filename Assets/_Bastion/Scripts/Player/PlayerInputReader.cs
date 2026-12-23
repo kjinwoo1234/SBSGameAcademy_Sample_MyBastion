@@ -12,6 +12,7 @@ namespace Bastion.Player
         [SerializeField] InputActionReference moveAction;
         [SerializeField] InputActionReference jumpAction;
         [SerializeField] InputActionReference dashAction;
+        [SerializeField] InputActionReference attackAction;
 
         const float NotPressed = float.NegativeInfinity;
 
@@ -19,6 +20,7 @@ namespace Bastion.Player
         public bool JumpHeld { get; private set; }
         public float LastJumpPressedTime { get; private set; } = NotPressed;
         public float LastDashPressedTime { get; private set; } = NotPressed;
+        public float LastAttackPressedTime { get; private set; } = NotPressed;
 
         void OnEnable()
         {
@@ -26,13 +28,16 @@ namespace Bastion.Player
             jumpAction.action.Enable();
             jumpAction.action.performed += OnJumpPerformed;
             dashAction.action.Enable();
+            attackAction.action.Enable();
             dashAction.action.performed += OnDashPerformed;
+            attackAction.action.performed += OnAttackPerformed;
         }
 
         void OnDisable()
         {
             jumpAction.action.performed -= OnJumpPerformed;
             dashAction.action.performed -= OnDashPerformed;
+            attackAction.action.performed -= OnAttackPerformed;
         }
 
         void Update()
@@ -43,8 +48,10 @@ namespace Bastion.Player
 
         void OnJumpPerformed(InputAction.CallbackContext context) => LastJumpPressedTime = Time.time;
         void OnDashPerformed(InputAction.CallbackContext context) => LastDashPressedTime = Time.time;
+        void OnAttackPerformed(InputAction.CallbackContext context) => LastAttackPressedTime = Time.time;
 
         public void ConsumeJump() => LastJumpPressedTime = NotPressed;
         public void ConsumeDash() => LastDashPressedTime = NotPressed;
+        public void ConsumeAttack() => LastAttackPressedTime = NotPressed;
     }
 }
