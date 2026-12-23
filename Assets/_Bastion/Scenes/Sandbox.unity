@@ -369,6 +369,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 771474892}
+  - component: {fileID: 771474894}
+  - component: {fileID: 771474893}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -392,6 +394,33 @@ Transform:
   - {fileID: 1539391606}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &771474893
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 771474891}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 369f48952f6b3e0409a3714ef25dfb64, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bastion.Player.PlayerController
+  moveSpeed: 7
+--- !u!114 &771474894
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 771474891}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b854ed8e33922141a0b1ad75a6ec912, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bastion.Player.PlayerInputReader
+  moveAction: {fileID: -6331406369646932382, guid: 3cc6febafe23e77499c8aeb7238f1488, type: 3}
+  jumpAction: {fileID: 7191430048141924356, guid: 3cc6febafe23e77499c8aeb7238f1488, type: 3}
 --- !u!1 &871271416
 GameObject:
   m_ObjectHideFlags: 0
