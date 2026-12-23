@@ -46,6 +46,7 @@ namespace Bastion.Player
             if (IsGrounded)
             {
                 ApplyHorizontalMovement(data.GroundAcceleration, data.GroundDeceleration);
+                StickToGround();
             }
             else
             {
@@ -86,6 +87,16 @@ namespace Bastion.Player
             float rate = Mathf.Abs(target) > 0.01f ? acceleration : deceleration;
             float x = Mathf.MoveTowards(body.linearVelocity.x, target, rate * Time.fixedDeltaTime);
             body.linearVelocity = new Vector2(x, body.linearVelocity.y);
+        }
+
+        /// <summary>
+        /// 지상에서는 중력을 누적하지 않는다. 가만히 있으면 세로 속도 0 (경사에서 미끄러지지 않음),
+        /// 움직이는 중에는 약하게 눌러 내리막에서도 바닥에서 떨어지지 않게 한다.
+        /// </summary>
+        void StickToGround()
+        {
+            float vy = Mathf.Abs(body.linearVelocity.x) > 0.01f ? -data.GroundStickSpeed : 0f;
+            body.linearVelocity = new Vector2(body.linearVelocity.x, vy);
         }
 
         void ApplyGravity()

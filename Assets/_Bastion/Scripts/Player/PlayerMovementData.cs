@@ -35,6 +35,8 @@ namespace Bastion.Player
         [Header("Ground Check")]
         public LayerMask GroundLayer;
         [Min(0f)] public float GroundCheckDistance = 0.1f;
+        [Tooltip("지상에서 이동 중 바닥(경사 포함)에 붙어 있게 하는 아래 방향 속도")]
+        [Min(0f)] public float GroundStickSpeed = 4f;
 
         public float Gravity => 2f * JumpHeight / (TimeToJumpApex * TimeToJumpApex);
         public float JumpVelocity => Gravity * TimeToJumpApex;
